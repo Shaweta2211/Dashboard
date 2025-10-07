@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
 
@@ -22,7 +23,7 @@ export default function PlayerProfilePage() {
   const router = useRouter();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  const [player, setPlayer] = useState<Player>({
+  const [player] = useState<Player>({
     id: 1,
     name: "John Doe",
     username: "johndoe123",
@@ -50,7 +51,13 @@ export default function PlayerProfilePage() {
     }
   }, [router]);
 
-  if (!isAuthenticated) return null;
+  if (!isAuthenticated) {
+    return (
+      <div className="flex justify-center items-center h-screen text-green-300">
+        Loading...
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen bg-[#0B0F19] text-white">
@@ -63,10 +70,12 @@ export default function PlayerProfilePage() {
 
           {/* Profile Card */}
           <div className="bg-[#061E1E] p-6 rounded-2xl mb-8 border border-green-700 shadow-md flex items-center gap-6">
-            <img
+            <Image
               src={player.avatar}
               alt="Avatar"
-              className="w-24 h-24 rounded-full border-2 border-green-500"
+              width={96}
+              height={96}
+              className="rounded-full border-2 border-green-500"
             />
             <div>
               <h2 className="text-xl font-bold text-green-300">{player.name}</h2>

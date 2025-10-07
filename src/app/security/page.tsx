@@ -22,7 +22,7 @@ export default function SecurityPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [twoFAEnabled, setTwoFAEnabled] = useState(false);
 
-  const [sessions, setSessions] = useState<Session[]>([
+  const [sessions] = useState<Session[]>([
     {
       id: 1,
       device: "Chrome on Windows",
@@ -54,12 +54,19 @@ export default function SecurityPage() {
     }
   }, [router]);
 
-  if (!isAuthenticated) return null;
+  if (!isAuthenticated) {
+    return (
+      <div className="flex justify-center items-center h-screen text-green-300">
+        Loading...
+      </div>
+    );
+  }
 
   const changePassword = () => {
-    if (!currentPassword || !newPassword || !confirmPassword) return alert("All fields are required");
+    if (!currentPassword || !newPassword || !confirmPassword)
+      return alert("All fields are required");
     if (newPassword !== confirmPassword) return alert("Passwords do not match");
-    // Simulate password change
+
     alert("Password changed successfully!");
     setCurrentPassword("");
     setNewPassword("");
@@ -74,7 +81,6 @@ export default function SecurityPage() {
       <div className="flex-1 flex flex-col">
         <Navbar />
 
-        {/* Page Content */}
         <div className="flex-1 p-8 overflow-y-auto">
           <h1 className="text-2xl font-bold text-green-400 mb-6">Security Settings</h1>
 
@@ -142,9 +148,7 @@ export default function SecurityPage() {
                     <p className="text-green-100 text-sm">{s.location} | IP: {s.ip}</p>
                     <span className="text-xs text-green-500 mt-1 block">{s.lastActive}</span>
                   </div>
-                  <span
-                    className="px-3 py-1 rounded-full text-xs font-semibold bg-gray-500"
-                  >
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-gray-500">
                     {s.id === 1 ? "Current" : "Past"}
                   </span>
                 </li>
