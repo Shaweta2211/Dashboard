@@ -7,27 +7,32 @@ import Sidebar from "@/app/components/Sidebar";
 
 interface Message {
   id: number;
-  sender: string;
+  sender: "You" | string;
   text: string;
 }
 
 const initialMessages: Message[] = [
-  { id: 1, sender: "ShadowSlayer", text: "Hey, anyone up for a match?" },
-  { id: 2, sender: "PixelNinja",  text: "Sure, let's go!" },
+  { id: 1, sender: "John Doe", text: "Hey!" },
 ];
+
+const predefinedReplies: Record<string, string> = {
+  "hi": "Hello! How's it going?",
+  "hello": "Hi there!",
+  "how are you": "I'm fine, thank you! How about you?",
+  "what's up": "Not much, just gaming. You?",
+  "bye": "Goodbye! See you later!",
+};
 
 const ChatPage: React.FC = () => {
   const router = useRouter();
-
-  // ✅ All hooks declared unconditionally
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [input, setInput] = useState<string>("");
 
   useEffect(() => {
-    const cookies = document.cookie.split("; ").reduce((acc, current) => {
+    const cookies = document.cookie.split(";").reduce((acc, current) => {
       const [name, value] = current.split("=");
-      acc[name] = value;
+      acc[name.trim()] = value;
       return acc;
     }, {} as Record<string, string>);
 
@@ -35,16 +40,38 @@ const ChatPage: React.FC = () => {
       router.push("/login");
     } else {
       setIsAuthenticated(true);
-      router.push("/chat");
     }
   }, [router]);
 
   if (!isAuthenticated) return null;
 
+  const getBotReply = (text: string) => {
+    const lowerText = text.toLowerCase();
+    for (const key in predefinedReplies) {
+      if (lowerText.includes(key)) {
+        return predefinedReplies[key];
+      }
+    }
+    return "Sorry, I didn't understand that 😅";
+  };
+
   const sendMessage = () => {
-    if (!input) return;
-    setMessages([...messages, { id: messages.length + 1, sender: "You", text: input }]);
+    if (!input.trim()) return;
+
+    // Add your message
+    const newMsg: Message = { id: messages.length + 1, sender: "You", text: input };
+    setMessages((prev) => [...prev, newMsg]);
     setInput("");
+
+    // Simulate bot reply after 1 second
+    setTimeout(() => {
+      const botMsg: Message = {
+        id: messages.length + 2,
+        sender: "John Doe",
+        text: getBotReply(input),
+      };
+      setMessages((prev) => [...prev, botMsg]);
+    }, 1000);
   };
 
   return (
@@ -57,9 +84,21 @@ const ChatPage: React.FC = () => {
 
           <div className="flex-1 bg-[#061E1E] rounded-2xl p-4 overflow-y-auto mb-4 space-y-2 border border-green-500">
             {messages.map((msg) => (
-              <div key={msg.id} className="flex justify-between">
-                <span>{msg.sender}:</span>
-                <span>{msg.text}</span>
+              <div
+                key={msg.id}
+                className={`flex ${
+                  msg.sender === "You" ? "justify-end" : "justify-start"
+                }`}
+              >
+                <span
+                  className={`px-4 py-2 rounded-lg max-w-xs break-words ${
+                    msg.sender === "You"
+                      ? "bg-purple-500 text-white"
+                      : "bg-green-600 text-white"
+                  }`}
+                >
+                  {msg.sender}: {msg.text}
+                </span>
               </div>
             ))}
           </div>

@@ -15,7 +15,7 @@ interface Player {
 
 // ----- Sample Data -----
 const players: Player[] = [
-  { rank: 1, name: "ShadowSlayer", score: 4520, country: "US" },
+  { rank: 1, name: "John Doe", score: 4520, country: "US" },
   { rank: 2, name: "PixelNinja", score: 4410, country: "JP" },
   { rank: 3, name: "DragonHeart", score: 4205, country: "UK" },
   { rank: 4, name: "NovaStrike", score: 3990, country: "IN" },

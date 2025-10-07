@@ -4,7 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { FiMenu, FiChevronDown } from "react-icons/fi";
 import { MdDashboard } from "react-icons/md";
-import { FaShoppingCart, FaCoins, FaGamepad, FaTrophy, FaUserAlt, FaTasks, FaStore, FaChartBar, FaUsers, FaCommentDots } from "react-icons/fa";
+import { 
+  FaShoppingCart, FaCoins, FaGamepad, FaTrophy, FaUserAlt, FaTasks, FaStore, 
+  FaChartBar, FaUsers, FaCommentDots, FaBell, FaLifeRing, FaShieldAlt 
+} from "react-icons/fa";
 
 export default function Sidebar() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -12,18 +15,21 @@ export default function Sidebar() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const menus = [
-    { name: "Dashboards", icon: <MdDashboard />, path: "/dashboard", sub: ["Gaming", "Sales", "Analystic"] },
-    { name: "Ecommerce", icon: <FaShoppingCart />, path: "/ecommerce", sub: [] },
-    { name: "Crypto", icon: <FaCoins />, path: "/crypto", sub: [] },
-    { name: "NFT", icon: <FaGamepad />, path: "/nft", sub: [] },
-    { name: "LeaderBoard", icon: <FaTrophy />, path: "/leaderboard", sub: [] },
-    { name: "Player Profiles", icon: <FaUserAlt />, path: "/playerprofile", sub: [] },
-    { name: "Match Tracker", icon: <FaTasks />, path: "/matches", sub: [] },
-    { name: "Game Library", icon: <FaStore />, path: "/library", sub: [] },
-    { name: "Achievements", icon: <FaChartBar />, path: "/achievements", sub: [] },
-    { name: "Community", icon: <FaUsers />, path: "/community", sub: [] },
-    { name: "Chat", icon: <FaCommentDots />, path: "/chat", sub: [] },
-  ];
+  { name: "Dashboards", icon: <MdDashboard />, path: "/dashboard", sub: ["Gaming", "Sales", "Analystic"] },
+  { name: "Ecommerce", icon: <FaShoppingCart />, path: "/ecommerce", sub: [] },
+  { name: "Crypto", icon: <FaCoins />, path: "/crypto", sub: [] },
+  { name: "NFT", icon: <FaGamepad />, path: "/nft", sub: [] },
+  { name: "LeaderBoard", icon: <FaTrophy />, path: "/leaderboard", sub: [] },
+  { name: "Player Profiles", icon: <FaUserAlt />, path: "/playerprofile", sub: [] },
+  { name: "Match Tracker", icon: <FaTasks />, path: "/matches", sub: [] },
+  { name: "Game Library", icon: <FaStore />, path: "/library", sub: [] },
+  { name: "Achievements", icon: <FaChartBar />, path: "/achievements", sub: [] },
+  { name: "Community", icon: <FaUsers />, path: "/community", sub: [] },
+  { name: "Notification", icon: <FaBell />, path: "/notification", sub: [] }, // Bell icon
+  { name: "Support", icon: <FaLifeRing />, path: "/support", sub: [] },      // Lifering icon
+  { name: "Security", icon: <FaShieldAlt />, path: "/security", sub: [] },   // Shield icon
+  { name: "Chat", icon: <FaCommentDots />, path: "/chat", sub: [] },
+];
 
   // Filter menus based on search query
   const filteredMenus = menus

@@ -79,12 +79,10 @@ export default function CryptoPage() {
     if (!isAuthenticated) return null;
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#0B0F19] text-white">
-      <Navbar />
-
-      <div className="flex flex-1">
-        <Sidebar />
-
+    <div className="flex min-h-screen bg-[#0B0F19] text-white">
+          <Sidebar />
+          <div className="flex-1 flex flex-col">
+            <Navbar />
         <div className="flex-1 p-6 overflow-y-auto">
           <h1 className="text-2xl font-bold mb-6">Crypto Dashboard</h1>
 

@@ -20,6 +20,7 @@ import {
   Area,
 } from "recharts";
 
+// ---------------- Type Definitions ----------------
 interface Match {
   id: number;
   name: string;
@@ -27,6 +28,24 @@ interface Match {
   date: string;
 }
 
+interface LineData {
+  date: string;
+  count: number;
+}
+
+interface BarData {
+  name: string;
+  matches: number;
+}
+
+interface AreaData {
+  date: string;
+  Live: number;
+  Upcoming: number;
+  Finished: number;
+}
+
+// ---------------- Sample Data ----------------
 const matches: Match[] = [
   { id: 1, name: "ShadowSlayer vs PixelNinja", status: "Live",     date: "2025-09-17 14:00" },
   { id: 2, name: "DragonHeart vs NovaStrike",  status: "Upcoming", date: "2025-09-18 16:00" },
@@ -35,7 +54,7 @@ const matches: Match[] = [
   { id: 5, name: "PixelNinja vs DragonHeart",  status: "Live",     date: "2025-09-17 16:00" },
 ];
 
-// ----- Pie Chart: Match Status Distribution -----
+// ---------------- Pie Chart ----------------
 const statusData = [
   { name: "Live",     value: matches.filter(m => m.status === "Live").length },
   { name: "Upcoming", value: matches.filter(m => m.status === "Upcoming").length },
@@ -43,44 +62,43 @@ const statusData = [
 ];
 const COLORS = ["#00ff9d", "#627eea", "#f7931a"];
 
-// ----- Line Chart: Matches over Dates -----
-const lineData = matches.map(m => ({ date: m.date.split(" ")[0], count: 1 }));
-const aggregatedLineData = Object.values(
-  lineData.reduce((acc: Record<string, any>, cur) => {
+// ---------------- Line Chart ----------------
+const lineData: LineData[] = matches.map(m => ({ date: m.date.split(" ")[0], count: 1 }));
+
+const aggregatedLineData: LineData[] = Object.values(
+  lineData.reduce((acc: Record<string, LineData>, cur: LineData) => {
     if (!acc[cur.date]) acc[cur.date] = { date: cur.date, count: 0 };
     acc[cur.date].count += cur.count;
     return acc;
-  }, {})
+  }, {} as Record<string, LineData>)
 );
 
-// ----- Bar Chart: Top Player Participation -----
+// ---------------- Bar Chart ----------------
 const playerCounts: Record<string, number> = {};
 matches.forEach(m => {
   const [p1, p2] = m.name.split(" vs ");
   playerCounts[p1] = (playerCounts[p1] || 0) + 1;
   playerCounts[p2] = (playerCounts[p2] || 0) + 1;
 });
-const barData = Object.keys(playerCounts).map(name => ({
+const barData: BarData[] = Object.keys(playerCounts).map(name => ({
   name,
   matches: playerCounts[name],
 }));
 
-// ----- Area Chart: Match Status Over Time -----
+// ---------------- Area Chart ----------------
 const dates = Array.from(new Set(matches.map(m => m.date.split(" ")[0])));
-const areaData = dates.map(date => ({
+const areaData: AreaData[] = dates.map(date => ({
   date,
   Live:     matches.filter(m => m.date.startsWith(date) && m.status === "Live").length,
   Upcoming: matches.filter(m => m.date.startsWith(date) && m.status === "Upcoming").length,
   Finished: matches.filter(m => m.date.startsWith(date) && m.status === "Finished").length,
 }));
 
+// ---------------- Main Component ----------------
 const MatchTrackerPage: React.FC = () => {
   const router = useRouter();
-
-  // ✅ Hooks must all be declared unconditionally
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [filter, setFilter] =
-    useState<"All" | "Live" | "Upcoming" | "Finished">("All");
+  const [filter, setFilter] = useState<"All" | "Live" | "Upcoming" | "Finished">("All");
 
   useEffect(() => {
     const cookies = document.cookie.split("; ").reduce((acc, current) => {
@@ -118,7 +136,7 @@ const MatchTrackerPage: React.FC = () => {
                 className={`px-4 py-2 rounded-lg border border-green-500 ${
                   filter === f ? "bg-purple-500" : "bg-[#061E1E]"
                 }`}
-                onClick={() => setFilter(f as any)}
+                onClick={() => setFilter(f as "All" | "Live" | "Upcoming" | "Finished")}
               >
                 {f}
               </button>
